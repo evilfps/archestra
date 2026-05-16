@@ -21988,6 +21988,10 @@ export type GetPublicConfigResponses = {
                 host: string;
             };
         };
+        maintenanceMode: {
+            enabled: boolean;
+            message: string | null;
+        };
     };
 };
 

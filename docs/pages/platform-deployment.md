@@ -627,6 +627,11 @@ The following environment variables can be used to configure Archestra Platform.
 
 ### Application & API Configuration
 
+- **`ARCHESTRA_MAINTENANCE_MODE_MESSAGE`** - Shows a maintenance page instead of the normal app when set.
+  - Default: unset (maintenance mode disabled)
+  - Example: `ARCHESTRA_MAINTENANCE_MODE_MESSAGE="Scheduled maintenance. Back soon."`
+  - Unset this variable or set it to an empty value to restore normal access.
+
 - **`ARCHESTRA_DATABASE_URL`** - PostgreSQL connection string for the database.
   - Format: `postgresql://user:password@host:5432/database`
   - Default: Internal PostgreSQL (Docker) or managed instance (Helm)

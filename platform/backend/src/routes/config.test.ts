@@ -38,7 +38,9 @@ describe("config routes", () => {
     });
 
     expect(response.statusCode).toBe(200);
-    expect(response.json()).toEqual({
+    const payload = response.json();
+
+    expect(payload).toMatchObject({
       disableBasicAuth: expect.any(Boolean),
       disableInvitations: expect.any(Boolean),
       analytics: {
@@ -48,7 +50,14 @@ describe("config routes", () => {
           host: expect.any(String),
         },
       },
+      maintenanceMode: {
+        enabled: expect.any(Boolean),
+      },
     });
+    expect(
+      payload.maintenanceMode.message === null ||
+        typeof payload.maintenanceMode.message === "string",
+    ).toBe(true);
   });
 
   test("returns authenticated config with feature flags and provider base URLs", async () => {

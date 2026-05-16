@@ -32,6 +32,10 @@ const configRoutes: FastifyPluginAsyncZod = async (fastify) => {
                 host: z.string(),
               }),
             }),
+            maintenanceMode: z.strictObject({
+              enabled: z.boolean(),
+              message: z.string().nullable(),
+            }),
           }),
         },
       },
@@ -41,6 +45,10 @@ const configRoutes: FastifyPluginAsyncZod = async (fastify) => {
         disableBasicAuth: config.auth.disableBasicAuth,
         disableInvitations: config.auth.disableInvitations,
         analytics: config.analytics,
+        maintenanceMode: {
+          enabled: Boolean(config.maintenanceMode.message),
+          message: config.maintenanceMode.message ?? null,
+        },
       });
     },
   );

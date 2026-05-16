@@ -20,6 +20,7 @@ import {
   parseConnectorSyncMaxDuration,
   parseContentMaxLength,
   parseDatabasePoolMax,
+  parseMaintenanceModeMessage,
   parseMetricsPort,
   parseProcessType,
   parseSampleRate,
@@ -76,6 +77,20 @@ describe("getAnalyticsConfig", () => {
         host: "https://posthog.example.com",
       },
     });
+  });
+});
+
+describe("parseMaintenanceModeMessage", () => {
+  test("returns undefined when maintenance mode is not configured", () => {
+    expect(parseMaintenanceModeMessage(undefined)).toBeUndefined();
+    expect(parseMaintenanceModeMessage("")).toBeUndefined();
+    expect(parseMaintenanceModeMessage("   ")).toBeUndefined();
+  });
+
+  test("trims a configured maintenance mode message", () => {
+    expect(parseMaintenanceModeMessage("  Scheduled maintenance  ")).toBe(
+      "Scheduled maintenance",
+    );
   });
 });
 
